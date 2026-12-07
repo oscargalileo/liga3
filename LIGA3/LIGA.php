@@ -41,9 +41,10 @@
     }
     // Obtiene y/o actualiza la meta información a partir de la consulta o tabla
     function meta($f=false) {
-        $m = $this->meta;
+        $m = &$this->meta;
         if ((is_array($m) && count($m) === 0) || $f) {
-            return ($m = $this->bd->meta($this->s));
+            $m = $this->bd->meta($this->s);
+            return $m;
         }
         return $m;
     }
