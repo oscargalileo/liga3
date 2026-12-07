@@ -208,7 +208,7 @@
       }
       $vals = "('".implode("','", $datos)."')";
       $sql  = "insert into `$tb[0]`.`$tb[1]` $cols value $vals";
-      return self::$conn->query($sql);
+      return $this->consulta($sql);
      }
      return 0;
     }
@@ -238,7 +238,7 @@
        $sets .= ($sets==='') ? " `$k` = $v " : ", `$k` = $v ";
       }
       $sql = "update `$base`.`$tabla` set $sets $cual";
-      return self::$conn->query($sql);
+      return $this->consulta($sql);
      }
      return 0;
     }
@@ -259,7 +259,7 @@
        $datos = "where `$llave` in ($datos) ";
       }
       $sql = "delete from `$base`.`$tabla` $datos";
-      return self::$conn->query($sql);
+      return $this->consulta($sql);
      }
      return 0;
     }
